@@ -136,25 +136,42 @@ const fridgeSVG = finish => {
 const pct = ([x, y, w, h]) => ({ x: x / 6, y: y / 11, w: w / 6, h: h / 11 });
 
 const CSS = `
-:host { --fg:#ececec; --muted:#9a9a9a; --ok:#5fd38a; --warn:#ffb44f; --bad:#ff6b6b; display:block; }
-ha-card { display:block; background:var(--clf-card-bg,#2a2a2a); border:1px solid #ffffff0f; border-radius:16px; box-shadow:none; padding:12px 14px 14px;
-  color:var(--fg); font-family:var(--clf-font,system-ui,-apple-system,"Segoe UI",sans-serif); }
-.head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.head .name { font-weight:600; font-size:17px; }
-.pill { margin-left:auto; font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; background:#1c4430; color:var(--ok); white-space:nowrap; }
-.pill.warn { background:#4a3417; color:var(--warn); } .pill.bad { background:#4a1c1c; color:var(--bad); }
-.modes { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
+:host { display:block;
+  /* Origami (hazymorning/origami): the theme's variables when it is on, its dark tones otherwise */
+  --o-text:var(--primary-text-color,#E5E3DD); --o-card:var(--ha-card-background,var(--card-background-color,#2F2D2A)); --o-ratio:var(--radius-ratio,.35);
+  --o-fill:var(--fill-subtle,color-mix(in srgb, var(--o-text) 5%, transparent)); --o-fill-strong:var(--fill-strong,color-mix(in srgb, var(--o-text) 12%, transparent));
+  --o-on:var(--toggle-on,color-mix(in srgb, var(--o-text) 85%, var(--o-card))); --o-muted:color-mix(in srgb, var(--o-text) 64%, transparent);
+  --o-mini:var(--control-height-mini,32px); --o-icon:var(--control-height-icon,40px);
+  --ok:var(--green-color,#AFC0AC); --warn:var(--orange-color,#EABA89); --bad:var(--red-color,#DA8282);
+  --o-ease:var(--ease-standard,cubic-bezier(.22,1,.36,1)); --o-normal:var(--duration-normal,250ms); }
+ha-card { display:block; background:var(--o-card); border:var(--ha-card-border-width,0) solid var(--ha-card-border-color,transparent);
+  border-radius:var(--ha-card-border-radius,22px); box-shadow:var(--ha-card-box-shadow,none); padding:var(--card-padding,12px);
+  color:var(--o-text); font-family:var(--primary-font-family, Montserrat, system-ui, sans-serif); font-weight:var(--ha-font-weight-normal,500); }
+.head { display:flex; align-items:center; gap:8px; margin:2px 2px 12px 4px; min-height:var(--o-mini); }
+.head .name { font-weight:var(--ha-font-weight-bold,700); font-size:var(--ha-font-size-l,18px); }
+/* state chip, as the chips in Origami's headers: a dot in the state's colour */
+.pill { margin-left:auto; display:flex; align-items:center; gap:7px; height:var(--o-mini); box-sizing:border-box; padding:0 12px;
+  border-radius:calc(var(--o-mini) * var(--o-ratio)); background:var(--o-fill); font-size:var(--ha-font-size-s,14px); font-weight:700; white-space:nowrap; }
+.pill::before { content:""; width:var(--dot-size,12px); height:var(--dot-size,12px); border-radius:50%; background:var(--ok); }
+.pill.warn::before { background:var(--warn); } .pill.bad::before { background:var(--bad); }
+/* mode buttons, as Origami's sub-buttons: a rounded square tray, filled with the active colour when on */
+.modes { display:flex; flex-wrap:wrap; gap:var(--ha-space-2,8px); margin:0 0 12px; }
 .modes:empty { display:none; }
-.mode { display:flex; align-items:center; gap:6px; font:600 13px inherit; font-family:inherit; color:#cfcfcf; background:#3a3a3a; border:1px solid transparent;
-  border-radius:999px; padding:7px 12px; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
-.mode ha-icon { --mdc-icon-size:18px; }
-.mode.on { background:color-mix(in srgb, var(--mc) 22%, #1f1f1f); border-color:color-mix(in srgb, var(--mc) 60%, transparent); color:var(--mc); }
-.mode:active { transform:scale(.96); }
-.ask { display:flex; align-items:center; gap:8px; margin:-2px 0 10px; padding:8px 10px; border-radius:12px; background:#1f1f1f; border:1px solid #ff6b6b66; }
-.ask[hidden] { display:none; } .ask span { flex:1; font-size:13.5px; }
-.ask button { font:600 13px inherit; font-family:inherit; color:#ececec; background:#3a3a3a; border:none; border-radius:999px; padding:7px 13px; cursor:pointer; }
-.ask .go { background:#e5484d; color:#fff; }
-.err { font-size:12.5px; color:#ff8a8a; margin:-4px 0 8px; } .err:empty { display:none; }
+.mode { display:flex; align-items:center; gap:8px; height:var(--o-icon); box-sizing:border-box; padding:0 14px 0 11px; border:none;
+  border-radius:calc(var(--o-icon) * var(--o-ratio)); background:var(--o-fill); color:var(--o-text); font:inherit; font-size:var(--ha-font-size-s,14px); font-weight:700;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:background-color var(--o-normal) ease, color var(--o-normal) ease, transform var(--duration-fast,150ms) var(--o-ease); }
+.mode ha-icon { --mdc-icon-size:var(--icon-size-s,20px); color:var(--mc); transition:color var(--o-normal) ease; }
+.mode:hover { background:var(--o-fill-strong); }
+.mode.on { background:var(--o-on); color:var(--o-card); } .mode.on ha-icon { color:var(--o-card); }
+.mode:active { transform:scale(var(--press-scale,.96)); }
+.ask { display:flex; align-items:center; gap:8px; margin:0 0 12px; padding:8px 8px 8px 14px; border-radius:calc(var(--ha-card-border-radius,22px) * .7);
+  background:var(--o-fill); }
+.ask[hidden] { display:none; } .ask span { flex:1; font-size:var(--ha-font-size-s,14px); font-weight:500; }
+.ask button { height:var(--o-mini); padding:0 14px; border:none; border-radius:calc(var(--o-mini) * var(--o-ratio)); background:var(--o-fill-strong); color:var(--o-text);
+  font:inherit; font-size:var(--ha-font-size-s,14px); font-weight:700; cursor:pointer; }
+.ask .go { background:var(--bad); color:var(--o-card); }
+.err { font-size:13px; color:var(--bad); margin:-4px 4px 10px; } .err:empty { display:none; }
 .pic { position:relative; margin:0 auto; max-width:var(--maxw,420px); container-type:inline-size; aspect-ratio:600/1100; }
 .pic > svg.fridge { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 6px 14px #0007); }
 .at { position:absolute; }
@@ -163,9 +180,7 @@ ha-card { display:block; background:var(--clf-card-bg,#2a2a2a); border:1px solid
 .door.alarm { background:#ff6b6b2e; box-shadow:inset 0 0 0 .8cqw #ff6b6bdd, 0 0 4cqw #ff6b6baa; }
 /* The compartment panels follow Origami (hazymorning/origami): its theme's variables when the Origami theme is on, its dark tones
    otherwise. Montserrat, corners at 35% of a control's height, a stepper capsule with − / + on rounded squares and the value in bold. */
-.zone { --o-text:var(--primary-text-color,#E5E3DD); --o-card:var(--ha-card-background,#2F2D2A); --o-ratio:var(--radius-ratio,.35);
-  --o-fill:color-mix(in srgb, var(--o-text) 5%, transparent); --o-fill-strong:color-mix(in srgb, var(--o-text) 12%, transparent);
-  font-family:var(--primary-font-family, Montserrat, system-ui, sans-serif); color:var(--o-text);
+.zone { font-family:var(--primary-font-family, Montserrat, system-ui, sans-serif); color:var(--o-text);
   transform:translate(-50%,-50%); box-sizing:border-box; border-radius:calc(var(--ha-card-border-radius,22px) * .8);
   background:color-mix(in srgb, var(--o-card) 90%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
   box-shadow:inset 0 .5px 0 rgba(255,255,255,.06), 0 0 0 .5px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.3), 0 6px 14px -6px rgba(0,0,0,.5);
@@ -191,11 +206,13 @@ ha-card { display:block; background:var(--clf-card-bg,#2a2a2a); border:1px solid
 .zone .st ha-icon { --mdc-icon-size:clamp(12px,3cqw,15px); }
 .zone .badge { font-size:clamp(9px,2.4cqw,11px); font-weight:700; color:var(--o-card); background:var(--zc); border-radius:6px; padding:1px 6px; }
 .zone .badge[hidden] { display:none; }
-.info { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:10px; }
+/* readings under the fridge, as Origami's header chips */
+.info { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--ha-space-2,8px); margin-top:12px; }
 .info:empty { display:none; }
-.chip { display:flex; align-items:center; gap:6px; font-size:13px; padding:6px 11px; border-radius:999px; background:#333; color:#ddd; }
-.chip ha-icon { --mdc-icon-size:17px; color:#9a9a9a; }
-.chip b { font-weight:600; color:#fff; }
+.chip { display:flex; align-items:center; gap:6px; height:var(--o-mini); box-sizing:border-box; padding:0 12px 0 9px; border-radius:calc(var(--o-mini) * var(--o-ratio));
+  background:var(--o-fill); font-size:var(--ha-font-size-s,14px); color:var(--o-muted); cursor:pointer; }
+.chip ha-icon { --mdc-icon-size:var(--icon-size-xs,18px); color:var(--o-muted); }
+.chip b { font-weight:700; color:var(--o-text); }
 @keyframes blink { 50% { box-shadow:inset 0 0 0 .7cqw #ffb44f77, 0 0 1cqw #ffb44f44; } }
 @media (prefers-reduced-motion:reduce) { .door.open { animation:none; } }
 `;
@@ -378,7 +395,7 @@ class ConnectLifeFridgeCard extends HTMLElement {
     if (mk !== this._modesKey) {
       this._modesKey = mk;
       mbox.innerHTML = modes.map(m => `<button class="mode" data-k="${m.key}" style="--mc:${m.key === "super_freeze" ? ZONES.freezer.colour
-        : m.key === "eco" ? "#5fd38a" : m.key === "holiday" ? "#ffb44f" : ZONES.fridge.colour}"><ha-icon icon="${m.icon}"></ha-icon>${esc(this._tr(m.name))}</button>`).join("");
+        : m.key === "eco" ? "var(--green-color,#AFC0AC)" : m.key === "holiday" ? "var(--orange-color,#EABA89)" : ZONES.fridge.colour}"><ha-icon icon="${m.icon}"></ha-icon>${esc(this._tr(m.name))}</button>`).join("");
       mbox.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => {
         const k = b.dataset.k; if (this._on(k)) this._ask(k); else this._toggle(k);   // turning a mode off asks first
       }));

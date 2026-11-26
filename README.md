@@ -16,7 +16,7 @@ O desenho segue o **Hisense RQ5P470SETE** (Cross Door, vidro branco, 483 L): fri
 
 ## Estilo
 
-Os painéis das zonas seguem o estilo **[Origami](https://github.com/hazymorning/origami)**: letra Montserrat, a temperatura definida numa cápsula com botões **− / +** quadrados de cantos arredondados e o valor a negrito. Com o tema Origami ativo, a carta usa as cores, a letra e os cantos do tema, em modo claro e escuro. Sem ele, usa os tons escuros da Origami.
+A carta segue o estilo **[Origami](https://github.com/hazymorning/origami)**: letra Montserrat, cantos a 35% da altura de cada controlo, a temperatura definida numa cápsula com botões **− / +** e o valor a negrito, os modos como os sub-botões da Origami (preenchidos com a cor ativa quando ligados), o estado e os valores por baixo como os chips dos cabeçalhos. Com o tema Origami ativo, a carta usa as cores, a letra e os cantos do tema, em modo claro e escuro. Sem ele, usa os tons escuros da Origami.
 
 ## Instalação
 
