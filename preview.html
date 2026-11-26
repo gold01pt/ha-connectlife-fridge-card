@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><title>ConnectLife fridge card – pré-visualização</title>
+<style>
+  body { background:#111; color:#ddd; font-family:system-ui,sans-serif; margin:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; align-items:start; }
+  h3 { margin:0 0 6px; font-size:13px; color:#888; font-weight:500; }
+</style>
+<script>
+  // outside Home Assistant there's no <ha-icon>: a stand-in that draws a symbol, sized like the real one
+  const SYM = { "mdi:fridge-top": "▭", "mdi:snowflake": "❄", "mdi:snowflake-variant": "❅", "mdi:thermometer-lines": "🌡", "mdi:leaf": "🍃", "mdi:beach": "⛱",
+    "mdi:check-circle": "✓", "mdi:arrow-down-bold": "↓", "mdi:arrow-up-bold": "↑", "mdi:alert": "⚠", "mdi:door-open": "🚪",
+    "mdi:home-thermometer-outline": "🏠", "mdi:water-percent": "💧", "mdi:lightning-bolt-outline": "⚡", "mdi:help-circle-outline": "?" };
+  customElements.define("ha-icon", class extends HTMLElement {
+    static observedAttributes = ["icon"];
+    attributeChangedCallback() { this.textContent = SYM[this.getAttribute("icon")] || "•"; this.style.cssText = "font-size:calc(var(--mdc-icon-size,16px) * .85);line-height:1"; }
+  });
+</script>
+<script type="module" src="./connectlife-fridge-card.js"></script>
+</head><body>
+<div class="grid" id="g"></div>
+<script type="module">
+  // a fake Home Assistant with the entities and values of a real RQ5P470SETE (Home Assistant in English)
+  const P = "cozinha_frigorifico";
+  const base = {
+    [`number.${P}_refrigerator_temperature`]: ["2", { min: 2, max: 9, step: 1, unit_of_measurement: "°C" }],
+    [`number.${P}_freezer_temperature`]: ["-19", { min: -24, max: -13, step: 1 }],
+    [`number.${P}_variation_temperature`]: ["-1", { min: -18, max: 5, step: 1 }],
+    [`sensor.${P}_refrigerator_real_temperature`]: ["2"], [`sensor.${P}_freezer_real_temperature`]: ["-19"], [`sensor.${P}_variation_real_temperature`]: ["4"],
+    [`sensor.${P}_refrigerator_min_temperature`]: ["2"], [`sensor.${P}_refrigerator_max_temperature`]: ["9"],
+    [`sensor.${P}_freeze_min_temperature`]: ["-24"], [`sensor.${P}_freeze_max_temperature`]: ["-13"],
+    [`sensor.${P}_variation_min_temperature`]: ["-18"], [`sensor.${P}_variation_max_temperature`]: ["5"],
+    [`binary_sensor.${P}_refrigerator_room_open`]: ["off"], [`binary_sensor.${P}_free_room_open`]: ["off"], [`binary_sensor.${P}_variable_room_open`]: ["off"],
+    [`binary_sensor.${P}_open_refrigerator_door_alarm`]: ["off"], [`binary_sensor.${P}_open_freeze_door_alarm`]: ["off"], [`binary_sensor.${P}_open_variation_door_alarm`]: ["off"],
+    [`sensor.${P}_refrigerator_door_open_time`]: ["0"], [`sensor.${P}_freeze_door_open_time`]: ["0"], [`sensor.${P}_variation_door_open_time`]: ["0"],
+    [`switch.${P}_super_cool`]: ["off"], [`switch.${P}_super_freeze`]: ["off"], [`switch.${P}_eco_mode`]: ["off"], [`switch.${P}_holiday_mode`]: ["off"],
+    [`binary_sensor.${P}_existing_sr_mode`]: ["on"], [`binary_sensor.${P}_existing_sf_mode`]: ["on"], [`binary_sensor.${P}_existing_save_mode`]: ["on"],
+    [`binary_sensor.${P}_existing_holiday_mode`]: ["off"],
+    [`sensor.${P}_environment_real_temperature`]: ["18"], [`sensor.${P}_environment_humidity`]: ["62"], [`sensor.${P}_daily_energy`]: ["0.42"],
+  };
+  const scen = {
+    "Como está agora": {},
+    "Porta do frigorífico aberta, Super frio ligado": { [`binary_sensor.${P}_refrigerator_room_open`]: ["on"], [`sensor.${P}_refrigerator_door_open_time`]: ["75"],
+      [`switch.${P}_super_cool`]: ["on"], [`sensor.${P}_refrigerator_real_temperature`]: ["6"] },
+    "Congelador com alarme de porta": { [`binary_sensor.${P}_free_room_open`]: ["on"], [`binary_sensor.${P}_open_freeze_door_alarm`]: ["on"],
+      [`sensor.${P}_freeze_door_open_time`]: ["190"], [`sensor.${P}_freezer_real_temperature`]: ["-9"], [`switch.${P}_super_freeze`]: ["on"] },
+  };
+  const now = new Date().toISOString();
+  const hassFor = (over, lang) => {
+    const all = { ...base, ...over };
+    const states = Object.fromEntries(Object.entries(all).map(([id, [state, attributes = {}]]) =>
+      [id, { entity_id: id, state, attributes, last_changed: now, last_updated: now }]));
+    const entities = Object.fromEntries(Object.keys(all).map(id => [id, { entity_id: id, platform: "connectlife", device_id: "fridge1" }]));
+    const hass = { states, entities, language: lang, locale: { language: lang },
+      callService: async (d, s, data) => {
+        console.log("callService", d, s, JSON.stringify(data));
+        const id = data.entity_id, st = hass.states[id];
+        if (d === "number") st.state = String(data.value);
+        if (d === "switch") st.state = st.state === "on" ? "off" : "on";
+        for (const c of document.querySelectorAll("connectlife-fridge-card")) if (c._hass === hass) c.hass = { ...hass, states: { ...hass.states } };
+      } };
+    return hass;
+  };
+  await customElements.whenDefined("connectlife-fridge-card");
+  const g = document.getElementById("g");
+  for (const [t, over] of Object.entries(scen)) {
+    const box = document.createElement("div"); box.innerHTML = `<h3>${t}</h3>`;
+    const card = document.createElement("connectlife-fridge-card");
+    card.setConfig({ name: "Frigorífico", language: "pt" });
+    box.append(card); g.append(box); card.hass = hassFor(over, "en");
+  }
+</script>
+</body></html>
