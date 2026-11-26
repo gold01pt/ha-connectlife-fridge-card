@@ -23,7 +23,7 @@ A carta segue o estilo **[Origami](https://github.com/hazymorning/origami)**: le
 ### HACS / Marketplace
 
 1. Abra o HACS e escolha **⋮ → Custom repositories** (nas versões 2026.11 ou mais recentes: **Definições → Marketplace → Add from link**).
-2. Cole o endereço deste repositório e escolha o tipo **Dashboard**.
+2. Cole `https://github.com/gold01pt/ha-connectlife-fridge-card` e escolha o tipo **Dashboard**.
 3. Procure **ConnectLife Fridge Card**, instale e recarregue o browser.
 
 ### Manual
