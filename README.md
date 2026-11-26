@@ -2,6 +2,8 @@
 
 Uma carta para frigoríficos **Hisense** (e outros ConnectLife: Gorenje, ASKO, ATAG) ligados ao Home Assistant pela integração **ConnectLife** ([oyvindwe/connectlife-ha](https://github.com/oyvindwe/connectlife-ha)), no mesmo estilo da [carta hOn para máquina da loiça](https://github.com/gold01pt/ha-hon-dishwasher-card).
 
+<p align="center"><img src="https://raw.githubusercontent.com/gold01pt/ha-connectlife-fridge-card/main/images/screenshot.png" alt="A carta em modo escuro e com o tema Origami claro (Super frio ligado e porta do frigorífico aberta)" width="640"></p>
+
 O desenho segue o **Hisense RQ5P470SETE** (Cross Door, vidro branco, 483 L): frigorífico em cima, congelador e gaveta **My Fresh Choice** em baixo.
 
 ## O que mostra
