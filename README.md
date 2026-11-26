@@ -31,7 +31,7 @@ A carta segue o estilo **[Origami](https://github.com/hazymorning/origami)**: le
 ### Manual
 
 1. Copie `connectlife-fridge-card.js` para `config/www/`.
-2. Em **Definições → Painéis → ⋮ → Recursos**, adicione `/local/connectlife-fridge-card.js?v=0.1.1` como **Módulo JavaScript**.
+2. Em **Definições → Painéis → ⋮ → Recursos**, adicione `/local/connectlife-fridge-card.js?v=1.0.0` como **Módulo JavaScript**.
 3. Recarregue o browser.
 
 ## Utilização

@@ -1,6 +1,10 @@
 # Changelog
 
-## v0.1.1
+## v1.0.0
+
+### Versão 1.0
+
+Primeira versão estável da carta, já testada num **Hisense RQ5P470SETE** real.
 
 ### Novidades
 
@@ -8,6 +12,13 @@
 - **Alarme de porta:** quando o próprio frigorífico dá o alarme de porta aberta, o vermelho fica mais forte e pulsa devagar.
 - O texto "Porta aberta" da zona e o ponto do chip de estado passam também a vermelho.
 - O vermelho é o do tema: com o tema Origami, segue o vermelho dele em claro e em escuro.
+
+### O que a carta faz
+
+- **Três zonas** (Frigorífico, Congelador e My Fresh Choice): temperatura real, temperatura definida com **− / +** e o estado (No ponto, A arrefecer, Abaixo do definido).
+- **Modos** Super frio, Super congelação, Eco e Férias (só os que o frigorífico tem).
+- **Ambiente e energia** de hoje.
+- **Estilo Origami**, `language: pt` e editor visual.
 
 ### Depois de atualizar
 

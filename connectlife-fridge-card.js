@@ -19,7 +19,7 @@
 //   modes: [super_cool, super_freeze, eco, holiday]   which mode buttons show (default: the ones the fridge has)
 //   info: [ambient, humidity, energy]                 which readings show under the fridge (default all)
 
-const CLF_VERSION = "0.1.1";
+const CLF_VERSION = "1.0.0";
 
 // what the card reads, by entity ID ending (English entity IDs) and by the integration's translation key (any language)
 const KEYS = {
