@@ -12,7 +12,7 @@ O desenho segue o **Hisense RQ5P470SETE** (Cross Door, vidro branco, 483 L): fri
   - a **temperatura real** em grande;
   - a **temperatura definida** com botões **− / +** (dentro dos limites que o frigorífico indica; vários toques seguidos enviam um só pedido);
   - o estado: **No ponto**, **A arrefecer** (real acima do definido), **Abaixo do definido**, ou aviso a vermelho se estiver muito acima.
-- **Portas abertas:** a porta acende no desenho (laranja) e mostra há quanto tempo está aberta. Com o alarme de porta do frigorífico, fica a vermelho.
+- **Portas abertas:** a porta aberta fica pintada num **vermelho suave** no desenho e a zona mostra há quanto tempo está aberta. Com o alarme de porta do frigorífico, o vermelho fica mais forte e pulsa devagar.
 - **Modos** como botões: **Super frio**, **Super congelação**, **Eco** e **Férias** — só os que o seu frigorífico tem. Desligar um modo pede confirmação. Com Super frio ou Super congelação ligados, a zona mostra "Super".
 - **Por baixo:** temperatura e humidade ambiente e a energia gasta hoje. Toque num valor para ver o histórico.
 
@@ -31,7 +31,7 @@ A carta segue o estilo **[Origami](https://github.com/hazymorning/origami)**: le
 ### Manual
 
 1. Copie `connectlife-fridge-card.js` para `config/www/`.
-2. Em **Definições → Painéis → ⋮ → Recursos**, adicione `/local/connectlife-fridge-card.js?v=0.1.0` como **Módulo JavaScript**.
+2. Em **Definições → Painéis → ⋮ → Recursos**, adicione `/local/connectlife-fridge-card.js?v=0.1.1` como **Módulo JavaScript**.
 3. Recarregue o browser.
 
 ## Utilização

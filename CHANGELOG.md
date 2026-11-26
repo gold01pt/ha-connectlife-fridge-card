@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.1
+
+### Novidades
+
+- **Portas abertas pintadas a vermelho suave:** quando uma porta está aberta, essa porta (ou as duas portas de cima, no frigorífico) fica pintada num vermelho suave no desenho, em vez do contorno laranja a piscar.
+- **Alarme de porta:** quando o próprio frigorífico dá o alarme de porta aberta, o vermelho fica mais forte e pulsa devagar.
+- O texto "Porta aberta" da zona e o ponto do chip de estado passam também a vermelho.
+- O vermelho é o do tema: com o tema Origami, segue o vermelho dele em claro e em escuro.
+
+### Depois de atualizar
+
+Recarregue o browser (Ctrl/Cmd + Shift + R). Na app do telemóvel: **Definições da app → Depuração → Limpar cache do frontend**.
+
 ## v0.1.0
 
 ### Primeira versão

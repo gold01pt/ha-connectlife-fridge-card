@@ -19,7 +19,7 @@
 //   modes: [super_cool, super_freeze, eco, holiday]   which mode buttons show (default: the ones the fridge has)
 //   info: [ambient, humidity, energy]                 which readings show under the fridge (default all)
 
-const CLF_VERSION = "0.1.0";
+const CLF_VERSION = "0.1.1";
 
 // what the card reads, by entity ID ending (English entity IDs) and by the integration's translation key (any language)
 const KEYS = {
@@ -176,8 +176,11 @@ ha-card { display:block; background:var(--o-card); border:var(--ha-card-border-w
 .pic > svg.fridge { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 6px 14px #0007); }
 .at { position:absolute; }
 .door { border-radius:1.4cqw; pointer-events:none; transition:box-shadow .4s, background .4s; }
-.door.open { background:#ffb44f26; box-shadow:inset 0 0 0 .7cqw #ffb44fcc, 0 0 3cqw #ffb44f88; animation:blink 1.6s ease-in-out infinite; }
-.door.alarm { background:#ff6b6b2e; box-shadow:inset 0 0 0 .8cqw #ff6b6bdd, 0 0 4cqw #ff6b6baa; }
+.door { --red:var(--red-color,#DA8282); }
+/* an open door is painted a soft red (the theme's red); the fridge's own door alarm makes it stronger and gently pulsing */
+.door.open { background:color-mix(in srgb, var(--red) 30%, transparent); box-shadow:inset 0 0 0 .5cqw color-mix(in srgb, var(--red) 55%, transparent); }
+.door.alarm { background:color-mix(in srgb, var(--red) 45%, transparent); box-shadow:inset 0 0 0 .7cqw color-mix(in srgb, var(--red) 80%, transparent),
+  0 0 3cqw color-mix(in srgb, var(--red) 50%, transparent); animation:pulse 2s ease-in-out infinite; }
 /* The compartment panels follow Origami (hazymorning/origami): its theme's variables when the Origami theme is on, its dark tones
    otherwise. Montserrat, corners at 35% of a control's height, a stepper capsule with − / + on rounded squares and the value in bold. */
 .zone { font-family:var(--primary-font-family, Montserrat, system-ui, sans-serif); color:var(--o-text);
@@ -213,8 +216,8 @@ ha-card { display:block; background:var(--o-card); border:var(--ha-card-border-w
   background:var(--o-fill); font-size:var(--ha-font-size-s,14px); color:var(--o-muted); cursor:pointer; }
 .chip ha-icon { --mdc-icon-size:var(--icon-size-xs,18px); color:var(--o-muted); }
 .chip b { font-weight:700; color:var(--o-text); }
-@keyframes blink { 50% { box-shadow:inset 0 0 0 .7cqw #ffb44f77, 0 0 1cqw #ffb44f44; } }
-@media (prefers-reduced-motion:reduce) { .door.open { animation:none; } }
+@keyframes pulse { 50% { background:color-mix(in srgb, var(--red) 30%, transparent); } }
+@media (prefers-reduced-motion:reduce) { .door.alarm { animation:none; } }
 `;
 
 class ConnectLifeFridgeCard extends HTMLElement {
@@ -372,7 +375,7 @@ class ConnectLifeFridgeCard extends HTMLElement {
       const open = this._on(Z.door), alarm = this._on(Z.alarm);
       if (open || alarm) {
         openAny = true; level = Math.max(level, alarm ? 2 : 1);
-        cls = alarm ? "bad" : "warn"; icon = "mdi:door-open"; txt = this._tr(alarm ? "door_alarm" : "door_open");
+        cls = "bad"; icon = "mdi:door-open"; txt = this._tr(alarm ? "door_alarm" : "door_open");
         this._openSince ??= {}; this._openSince[z] ??= Date.now() - (num(this._s(Z.time)) || 0) * 1000;
       } else if (this._openSince) delete this._openSince[z];
       st.className = "st " + cls; st.dataset.txt = txt;
@@ -384,7 +387,7 @@ class ConnectLifeFridgeCard extends HTMLElement {
       worst = Math.max(worst, level);
     }
     const pill = r.getElementById("pill");
-    pill.className = "pill" + (worst === 2 ? " bad" : openAny ? " warn" : "");
+    pill.className = "pill" + (worst === 2 || openAny ? " bad" : "");
     pill.textContent = this._tr(openAny ? "Doors_open" : worst === 2 ? "cooling" : "All_ok");
 
     // mode buttons: the ones the fridge says it has (existing_*), or your list
