@@ -14,6 +14,10 @@ O desenho segue o **Hisense RQ5P470SETE** (Cross Door, vidro branco, 483 L): fri
 - **Modos** como botões: **Super frio**, **Super congelação**, **Eco** e **Férias** — só os que o seu frigorífico tem. Desligar um modo pede confirmação. Com Super frio ou Super congelação ligados, a zona mostra "Super".
 - **Por baixo:** temperatura e humidade ambiente e a energia gasta hoje. Toque num valor para ver o histórico.
 
+## Estilo
+
+Os painéis das zonas seguem o estilo **[Origami](https://github.com/hazymorning/origami)**: letra Montserrat, a temperatura definida numa cápsula com botões **− / +** quadrados de cantos arredondados e o valor a negrito. Com o tema Origami ativo, a carta usa as cores, a letra e os cantos do tema, em modo claro e escuro. Sem ele, usa os tons escuros da Origami.
+
 ## Instalação
 
 ### HACS / Marketplace

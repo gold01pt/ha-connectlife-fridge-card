@@ -10,4 +10,5 @@ Carta para frigoríficos ConnectLife (Hisense, Gorenje, ASKO, ATAG), desenhada a
 - **Portas abertas** acendem no desenho, com o tempo de porta aberta; o alarme de porta fica a vermelho.
 - **Modos** Super frio, Super congelação, Eco e Férias como botões (só os que o frigorífico tem); desligar pede confirmação.
 - **Ambiente e energia:** temperatura e humidade ambiente e energia gasta hoje.
+- **Estilo Origami** nos painéis: cápsula com − / + e valor a negrito em Montserrat, a seguir o tema Origami quando está ativo.
 - Encontra o frigorífico sozinho, `language: pt` / `en` e editor visual.

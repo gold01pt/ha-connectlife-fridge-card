@@ -60,11 +60,11 @@ const KEYS = {
 // the three compartments: their entities, default limits (when the fridge doesn't report them) and colour
 const ZONES = {
   fridge:  { set: "fridge_set", real: "fridge_real", min: "fridge_min", max: "fridge_max", door: "fridge_door", alarm: "fridge_alarm",
-             time: "fridge_time", lo: 0, hi: 9, colour: "#4fb3ff", name: "Fridge", mode: "super_cool" },
+             time: "fridge_time", lo: 0, hi: 9, colour: "var(--blue-color, #93ADCF)", name: "Fridge", mode: "super_cool" },
   freezer: { set: "freezer_set", real: "freezer_real", min: "freezer_min", max: "freezer_max", door: "freezer_door", alarm: "freezer_alarm",
-             time: "freezer_time", lo: -24, hi: -13, colour: "#8fe3ff", name: "Freezer", mode: "super_freeze" },
+             time: "freezer_time", lo: -24, hi: -13, colour: "var(--cyan-color, #A1C6C7)", name: "Freezer", mode: "super_freeze" },
   var:     { set: "var_set", real: "var_real", min: "var_min", max: "var_max", door: "var_door", alarm: "var_alarm",
-             time: "var_time", lo: -18, hi: 5, colour: "#b99cff", name: "My Fresh Choice" },
+             time: "var_time", lo: -18, hi: 5, colour: "var(--deep-purple-color, #B5A3C0)", name: "My Fresh Choice" },
 };
 const MODES = [
   { key: "super_cool", has: "has_super_cool", icon: "mdi:snowflake", name: "Super cool" },
@@ -104,7 +104,7 @@ const tr = (lang, key, ...a) => {
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = s => { const v = parseFloat(s?.state); return isNaN(v) ? null : v; };
-const fmtT = (v, unit = "°") => v == null ? "—" : `${Math.round(v * 10) / 10}${unit}`;
+const fmtT = (v, unit = "°") => v == null ? "–" : `${String(Math.round(v * 10) / 10).replace("-", "\u2212")}${unit}`;
 const dur = s => s < 60 ? `${Math.round(s)} s` : s < 3600 ? `${Math.floor(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`;
 
 // the fridge, drawn front on: 600 x 1100 (79 x 178 cm, a little squatter). White glass cross door:
@@ -161,26 +161,36 @@ ha-card { display:block; background:var(--clf-card-bg,#2a2a2a); border:1px solid
 .door { border-radius:1.4cqw; pointer-events:none; transition:box-shadow .4s, background .4s; }
 .door.open { background:#ffb44f26; box-shadow:inset 0 0 0 .7cqw #ffb44fcc, 0 0 3cqw #ffb44f88; animation:blink 1.6s ease-in-out infinite; }
 .door.alarm { background:#ff6b6b2e; box-shadow:inset 0 0 0 .8cqw #ff6b6bdd, 0 0 4cqw #ff6b6baa; }
-.zone { transform:translate(-50%,-50%); box-sizing:border-box; border-radius:3cqw; background:#121417e8; color:#eee; padding:2.4cqw 2.6cqw 2.2cqw;
-  box-shadow:0 1cqw 3cqw #0006, inset 0 0 0 .3cqw #ffffff14; display:grid; gap:1cqw; justify-items:center; text-align:center; z-index:2; }
-.zone .lbl { font-size:clamp(10px,3.1cqw,14px); font-weight:600; color:var(--zc); letter-spacing:.02em; white-space:nowrap; display:flex; gap:1cqw; align-items:center; }
-.zone .lbl ha-icon { --mdc-icon-size:3.6cqw; color:var(--zc); }
-.zone .real { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-variant-numeric:tabular-nums; font-weight:600; line-height:1;
-  font-size:clamp(20px,9cqw,44px); color:#f4f8ff; text-shadow:0 0 1.2cqw color-mix(in srgb, var(--zc) 60%, transparent); }
-.zone .real small { font-size:.45em; color:var(--muted); margin-left:.2em; }
-.zone .setrow { display:flex; align-items:center; gap:1.6cqw; }
-.zone .setrow span { font-size:clamp(9px,2.7cqw,13px); color:#cfd3d8; min-width:12cqw; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.zone .setrow span b { color:#fff; font-size:1.15em; }
-.zone button { width:7.6cqw; aspect-ratio:1; min-width:26px; border-radius:50%; border:none; padding:0; cursor:pointer; display:grid; place-items:center;
-  background:#2f343a; color:#fff; font:700 clamp(14px,4cqw,20px)/1 system-ui; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
-.zone button:hover { background:color-mix(in srgb, var(--zc) 35%, #2f343a); } .zone button:active { transform:scale(.9); }
-.zone button:disabled { opacity:.35; cursor:default; }
-.zone .st { font-size:clamp(9px,2.6cqw,12px); color:var(--muted); display:flex; gap:.8cqw; align-items:center; justify-content:center; line-height:1.2; max-width:100%; }
-.zone .st.cool { color:var(--zc); } .zone .st.ok { color:var(--ok); } .zone .st.warn { color:var(--warn); } .zone .st.bad { color:var(--bad); }
-.zone .st ha-icon { --mdc-icon-size:3.2cqw; }
-.zone .badge { font-size:clamp(9px,2.4cqw,11px); font-weight:700; color:#000; background:var(--zc); border-radius:99px; padding:.3cqw 1.6cqw; }
+/* The compartment panels follow Origami (hazymorning/origami): its theme's variables when the Origami theme is on, its dark tones
+   otherwise. Montserrat, corners at 35% of a control's height, a stepper capsule with − / + on rounded squares and the value in bold. */
+.zone { --o-text:var(--primary-text-color,#E5E3DD); --o-card:var(--ha-card-background,#2F2D2A); --o-ratio:var(--radius-ratio,.35);
+  --o-fill:color-mix(in srgb, var(--o-text) 5%, transparent); --o-fill-strong:color-mix(in srgb, var(--o-text) 12%, transparent);
+  font-family:var(--primary-font-family, Montserrat, system-ui, sans-serif); color:var(--o-text);
+  transform:translate(-50%,-50%); box-sizing:border-box; border-radius:calc(var(--ha-card-border-radius,22px) * .8);
+  background:color-mix(in srgb, var(--o-card) 90%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.06), 0 0 0 .5px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.3), 0 6px 14px -6px rgba(0,0,0,.5);
+  padding:max(8px,2.4cqw) max(8px,2.4cqw) max(7px,2cqw); display:grid; gap:max(4px,1.2cqw); justify-items:center; text-align:center; z-index:2; }
+.zone .lbl { font-size:clamp(11px,3cqw,14px); font-weight:700; color:var(--o-text); white-space:nowrap; display:flex; gap:6px; align-items:center; }
+.zone .lbl .dot { width:9px; height:9px; border-radius:50%; background:var(--zc); flex:none; }
+.zone .real { font-weight:700; line-height:1; font-size:clamp(22px,8.4cqw,38px); font-variant-numeric:tabular-nums; color:var(--o-text); letter-spacing:-.01em; cursor:pointer; }
+.zone .stepper { display:flex; align-items:center; gap:max(4px,1cqw); padding:max(4px,1cqw); border-radius:calc(var(--sh) * var(--o-ratio) + max(4px,1cqw));
+  background:var(--o-fill); --sh:clamp(28px,8.4cqw,36px); }
+.zone .stepper .val { min-width:calc(var(--sh) * 1.35); font-weight:700; font-size:clamp(12px,3.4cqw,16px); font-variant-numeric:tabular-nums; color:var(--o-text);
+  transition:opacity var(--duration-normal,250ms) ease; }
+.zone .stepper button { width:var(--sh); height:var(--sh); border-radius:calc(var(--sh) * var(--o-ratio)); border:none; padding:0; cursor:pointer; display:grid; place-items:center;
+  background:var(--o-fill-strong); color:var(--o-text); -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:background-color var(--duration-normal,250ms) ease, transform var(--duration-fast,150ms) var(--ease-standard,cubic-bezier(.22,1,.36,1)); }
+.zone .stepper button ha-icon { --mdc-icon-size:calc(var(--sh) * .5); display:grid; place-items:center; }
+.zone .stepper button:hover { background:color-mix(in srgb, var(--o-text) 18%, transparent); }
+.zone .stepper button:active { transform:scale(var(--press-scale,.96)); }
+.zone .stepper button:disabled { opacity:var(--opacity-disabled,.3); cursor:default; }
+.zone.pending .stepper .val { opacity:var(--opacity-muted,.6); }
+.zone .st { font-size:clamp(10px,2.7cqw,13px); font-weight:500; color:color-mix(in srgb, var(--o-text) 64%, transparent); display:flex; gap:4px; align-items:center;
+  justify-content:center; line-height:1.2; max-width:100%; }
+.zone .st.cool { color:var(--zc); } .zone .st.ok { color:var(--green-color,#AFC0AC); } .zone .st.warn { color:var(--orange-color,#EABA89); } .zone .st.bad { color:var(--red-color,#DA8282); }
+.zone .st ha-icon { --mdc-icon-size:clamp(12px,3cqw,15px); }
+.zone .badge { font-size:clamp(9px,2.4cqw,11px); font-weight:700; color:var(--o-card); background:var(--zc); border-radius:6px; padding:1px 6px; }
 .zone .badge[hidden] { display:none; }
-.zone.pending .setrow b { color:var(--warn); }
 .info { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:10px; }
 .info:empty { display:none; }
 .chip { display:flex; align-items:center; gap:6px; font-size:13px; padding:6px 11px; border-radius:999px; background:#333; color:#ddd; }
@@ -251,12 +261,11 @@ class ConnectLifeFridgeCard extends HTMLElement {
     const r = this.shadowRoot || this.attachShadow({ mode: "open" });
     const zone = z => {
       const p = this._zonePos(z), Z = ZONES[z], name = z === "var" ? (c.variable_name || Z.name) : this._tr(Z.name);
-      const icon = z === "fridge" ? "mdi:fridge-top" : z === "freezer" ? "mdi:snowflake" : "mdi:thermometer-lines";
       return `${p.door.map((d, i) => `<div class="at door" id="door-${z}-${i}" style="left:${d.x}%;top:${d.y}%;width:${d.w}%;height:${d.h}%"></div>`).join("")}
         <div class="at zone" id="z-${z}" style="--zc:${Z.colour};left:${p.x}%;top:${p.y}%;width:${p.w}%">
-          <div class="lbl"><ha-icon icon="${icon}"></ha-icon>${esc(name)}<span class="badge" id="b-${z}" hidden></span></div>
-          <div class="real" id="r-${z}">—</div>
-          <div class="setrow"><button id="m-${z}" aria-label="−">−</button><span id="s-${z}">${T("Set")} —</span><button id="p-${z}" aria-label="+">+</button></div>
+          <div class="lbl"><span class="dot"></span>${esc(name)}<span class="badge" id="b-${z}" hidden></span></div>
+          <div class="real" id="r-${z}" title="${T("Real")}">—</div>
+          <div class="stepper" title="${T("Set")}"><button id="m-${z}" aria-label="${T("Lower")}"><ha-icon icon="mdi:minus"></ha-icon></button><span class="val" id="s-${z}">–</span><button id="p-${z}" aria-label="${T("Raise")}"><ha-icon icon="mdi:plus"></ha-icon></button></div>
           <div class="st" id="st-${z}"></div>
         </div>`;
     };
@@ -329,8 +338,8 @@ class ConnectLifeFridgeCard extends HTMLElement {
       const pend = this._pending?.[z], target = pend?.v ?? num(set), [lo, hi] = this._limits(z);
       el.style.display = set || this._s(Z.real) ? "" : "none";
       el.classList.toggle("pending", !!pend);
-      r.getElementById(`r-${z}`).innerHTML = real == null ? "—" : `${esc(fmtT(real, ""))}<small>°C</small>`;
-      r.getElementById(`s-${z}`).innerHTML = `${esc(this._tr("Set"))} <b>${esc(fmtT(target))}</b>`;
+      r.getElementById(`r-${z}`).textContent = real == null ? "–" : fmtT(real);
+      r.getElementById(`s-${z}`).textContent = target == null ? "–" : fmtT(target);
       r.getElementById(`m-${z}`).disabled = !set || target <= lo;
       r.getElementById(`p-${z}`).disabled = !set || target >= hi;
       // the compartment against its setting: more than 1.5° above = cooling down, way above = a warning
@@ -396,7 +405,9 @@ class ConnectLifeFridgeCard extends HTMLElement {
     }
   }
 }
-I18N.en.Super = "Super"; I18N.pt.Super = "Super"; I18N.en.Set = "Set"; I18N.pt.Cancel = "Cancelar"; I18N.pt.Yes = "Sim";
+I18N.en.Super = "Super"; I18N.pt.Super = "Super"; I18N.en.Set = "Set";
+Object.assign(I18N.pt, { Real: "Temperatura real", Set: "Temperatura definida", Lower: "Baixar", Raise: "Subir" });
+Object.assign(I18N.en, { Real: "Real temperature", Set: "Set temperature", Lower: "Lower", Raise: "Raise" }); I18N.pt.Cancel = "Cancelar"; I18N.pt.Yes = "Sim";
 if (!customElements.get("connectlife-fridge-card")) customElements.define("connectlife-fridge-card", ConnectLifeFridgeCard);
 window.customCards = window.customCards || [];
 if (!window.customCards.some(c => c.type === "connectlife-fridge-card"))
