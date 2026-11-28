@@ -1,91 +1,91 @@
-# Carta de Frigorífico ConnectLife (Home Assistant)
+# ConnectLife Fridge Card for Home Assistant
 
-Uma carta para frigoríficos **Hisense** (e outros ConnectLife: Gorenje, ASKO, ATAG) ligados ao Home Assistant pela integração **ConnectLife** ([oyvindwe/connectlife-ha](https://github.com/oyvindwe/connectlife-ha)), no mesmo estilo da [carta hOn para máquina da loiça](https://github.com/gold01pt/ha-hon-dishwasher-card).
+A custom card for **Hisense** refrigerators and other ConnectLife appliances from Gorenje, ASKO, and ATAG, connected to Home Assistant through the **ConnectLife** integration ([oyvindwe/connectlife-ha](https://github.com/oyvindwe/connectlife-ha)). It shares the style of the [hOn dishwasher card](https://github.com/gold01pt/ha-hon-dishwasher-card).
 
-<p align="center"><img src="https://raw.githubusercontent.com/gold01pt/ha-connectlife-fridge-card/main/images/screenshot.png" alt="A carta em modo escuro e com o tema Origami claro (Super frio ligado e porta do frigorífico aberta)" width="640"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/gold01pt/ha-connectlife-fridge-card/main/images/screenshot.png" alt="The card in dark mode and with the light Origami theme (Super Cool enabled and the refrigerator door open)" width="640"></p>
 
-O desenho segue o **Hisense RQ5P470SETE** (Cross Door, vidro branco, 483 L): frigorífico em cima, congelador e gaveta **My Fresh Choice** em baixo.
+The design is based on the **Hisense RQ5P470SETE** (Cross Door, white glass, 483 L): refrigerator on top, freezer and **My Fresh Choice** drawer below.
 
-## O que mostra
+## What it shows
 
-- **As três zonas no próprio frigorífico:** Frigorífico, Congelador e My Fresh Choice, cada uma com:
-  - a **temperatura real** em grande;
-  - a **temperatura definida** com botões **− / +** (dentro dos limites que o frigorífico indica; vários toques seguidos enviam um só pedido);
-  - o estado: **No ponto**, **A arrefecer** (real acima do definido), **Abaixo do definido**, ou aviso a vermelho se estiver muito acima.
-- **Portas abertas:** a porta aberta fica pintada num **vermelho suave** no desenho e a zona mostra há quanto tempo está aberta. Com o alarme de porta do frigorífico, o vermelho fica mais forte e pulsa devagar.
-- **Modos** como botões: **Super frio**, **Super congelação**, **Eco** e **Férias** — só os que o seu frigorífico tem. Desligar um modo pede confirmação. Com Super frio ou Super congelação ligados, a zona mostra "Super".
-- **Por baixo:** temperatura e humidade ambiente e a energia gasta hoje. Toque num valor para ver o histórico.
+- **Three zones on the refrigerator:** Refrigerator, Freezer, and My Fresh Choice, each with:
+  - the **current temperature** prominently displayed;
+  - the **set temperature** with **− / +** buttons (within the limits reported by the refrigerator; rapid taps are combined into a single request);
+  - the status: **On target**, **Cooling down** (current temperature above the setting), **Below the setting**, or a red warning if it is far above the setting.
+- **Open doors:** an open door is highlighted in **soft red** in the illustration, and its zone shows how long it has been open. If the refrigerator's door alarm is active, the red becomes stronger and pulses slowly.
+- **Modes** as buttons: **Super Cool**, **Super Freeze**, **Eco**, and **Holiday** — only those supported by your refrigerator. Turning a mode off requires confirmation. When Super Cool or Super Freeze is active, its zone displays "Super".
+- **Below the refrigerator:** ambient temperature, humidity, and energy used today. Tap a value to view its history.
 
-## Estilo
+## Style
 
-A carta segue o estilo **[Origami](https://github.com/hazymorning/origami)**: letra Montserrat, cantos a 35% da altura de cada controlo, a temperatura definida numa cápsula com botões **− / +** e o valor a negrito, os modos como os sub-botões da Origami (preenchidos com a cor ativa quando ligados), o estado e os valores por baixo como os chips dos cabeçalhos. Com o tema Origami ativo, a carta usa as cores, a letra e os cantos do tema, em modo claro e escuro. Sem ele, usa os tons escuros da Origami.
+The card follows the **[Origami](https://github.com/hazymorning/origami)** style: Montserrat font, corner radii at 35% of each control's height, the set temperature in a pill with **− / +** buttons and a bold value, modes as Origami sub-buttons (filled with the active color when on), and status and readings below as header-style chips. When the Origami theme is active, the card uses its colors, font, and corner radii in both light and dark modes. Otherwise, it uses Origami's dark tones.
 
-## Instalação
+## Installation
 
 ### HACS / Marketplace
 
-1. Abra o HACS e escolha **⋮ → Custom repositories** (nas versões 2026.11 ou mais recentes: **Definições → Marketplace → Add from link**).
-2. Cole `https://github.com/gold01pt/ha-connectlife-fridge-card` e escolha o tipo **Dashboard**.
-3. Procure **ConnectLife Fridge Card**, instale e recarregue o browser.
+1. In HACS, choose **⋮ → Custom repositories** (in versions 2026.11 and later: **Settings → Marketplace → Add from link**).
+2. Enter `https://github.com/gold01pt/ha-connectlife-fridge-card` and choose the **Dashboard** category.
+3. Find **ConnectLife Fridge Card**, install it, and reload your browser.
 
 ### Manual
 
-1. Copie `connectlife-fridge-card.js` para `config/www/`.
-2. Em **Definições → Painéis → ⋮ → Recursos**, adicione `/local/connectlife-fridge-card.js?v=1.0.0` como **Módulo JavaScript**.
-3. Recarregue o browser.
+1. Copy `connectlife-fridge-card.js` to `config/www/`.
+2. In **Settings → Dashboards → ⋮ → Resources**, add `/local/connectlife-fridge-card.js?v=1.0.0` as a **JavaScript module**.
+3. Reload your browser.
 
-## Utilização
-
-```yaml
-type: custom:connectlife-fridge-card
-name: Frigorífico
-language: pt
-```
-
-A carta **encontra o frigorífico sozinha**. Se tiver mais do que um, ou se não o encontrar, indique o início dos IDs das entidades. Por exemplo, se tem `number.cozinha_frigorifico_refrigerator_temperature`:
+## Usage
 
 ```yaml
 type: custom:connectlife-fridge-card
-entity: cozinha_frigorifico
+name: Refrigerator
+language: en
 ```
 
-Também tem **editor visual**: título, língua, prefixo, de que lado fica a gaveta variável, o nome dela, cor e largura.
+The card **finds your refrigerator automatically**. If you have more than one, or it cannot find yours, provide the beginning of its entity IDs. For example, if you have `number.kitchen_fridge_refrigerator_temperature`:
 
-### Opções
+```yaml
+type: custom:connectlife-fridge-card
+entity: kitchen_fridge
+```
 
-| Opção | O que faz |
+A **visual editor** is also available for the title, language, entity prefix, variable drawer side and name, finish, and width.
+
+### Options
+
+| Option | Description |
 |---|---|
-| `entity` | Início dos IDs das entidades (por omissão: encontrado automaticamente) |
-| `name` | Título |
-| `language` | `pt` ou `en`, seja qual for a língua do Home Assistant (por omissão `auto`) |
-| `variable_side` | Porta da gaveta variável (My Fresh Choice): `right` (omissão) ou `left` |
-| `variable_name` | Nome da gaveta variável (por omissão "My Fresh Choice") |
-| `finish` | Cor do frigorífico: `white` (vidro branco, omissão), `inox` ou `black` |
-| `max_width` | Largura máxima, ex. `380px` |
-| `modes` | Botões de modo a mostrar: `super_cool`, `super_freeze`, `eco`, `holiday` (por omissão os que o frigorífico tem) |
-| `info` | Valores por baixo: `ambient`, `humidity`, `energy` (por omissão todos) |
+| `entity` | Beginning of the entity IDs (automatically detected by default) |
+| `name` | Card title |
+| `language` | `en`, `fr`, or `pt`, regardless of Home Assistant's language (`auto` by default) |
+| `variable_side` | Side of the variable drawer (My Fresh Choice): `right` (default) or `left` |
+| `variable_name` | Name of the variable drawer (`My Fresh Choice` by default) |
+| `finish` | Refrigerator finish: `white` (white glass, default), `inox`, or `black` |
+| `max_width` | Maximum width, e.g. `380px` |
+| `modes` | Mode buttons to show: `super_cool`, `super_freeze`, `eco`, `holiday` (by default, modes supported by the refrigerator) |
+| `info` | Readings shown below: `ambient`, `humidity`, `energy` (all by default) |
 
-## Entidades usadas
+## Entities used
 
-Para `entity: cozinha_frigorifico` (a carta também as encontra pela chave de tradução da integração, por isso funciona com o Home Assistant em qualquer língua):
+For `entity: kitchen_fridge` (the card can also find entities by the integration's translation key, so it works with Home Assistant in any language):
 
-| Entidade | Para quê |
+| Entity | Purpose |
 |---|---|
-| `number.…_refrigerator_temperature`, `_freezer_temperature`, `_variation_temperature` | Temperaturas definidas (− / +) |
-| `sensor.…_refrigerator_real_temperature`, `_freezer_real_temperature`, `_variation_real_temperature` | Temperaturas reais |
-| `sensor.…_refrigerator_min/max_temperature`, `_freeze_min/max_temperature`, `_variation_min/max_temperature` | Limites dos botões |
-| `binary_sensor.…_refrigerator_room_open`, `_free_room_open`, `_variable_room_open` | Portas abertas |
-| `binary_sensor.…_open_refrigerator_door_alarm`, `_open_freeze_door_alarm`, `_open_variation_door_alarm` | Alarmes de porta |
-| `sensor.…_refrigerator_door_open_time`, `_freeze_door_open_time`, `_variation_door_open_time` | Há quanto tempo está aberta |
-| `switch.…_super_cool`, `_super_freeze`, `_eco_mode`, `_holiday_mode` | Modos |
-| `binary_sensor.…_existing_sr_mode`, `_existing_sf_mode`, `_existing_save_mode`, `_existing_holiday_mode` | Que modos o frigorífico tem |
-| `sensor.…_environment_real_temperature`, `_environment_humidity`, `_daily_energy` | Ambiente e energia |
+| `number.…_refrigerator_temperature`, `_freezer_temperature`, `_variation_temperature` | Set temperatures (− / +) |
+| `sensor.…_refrigerator_real_temperature`, `_freezer_real_temperature`, `_variation_real_temperature` | Current temperatures |
+| `sensor.…_refrigerator_min/max_temperature`, `_freeze_min/max_temperature`, `_variation_min/max_temperature` | Button limits |
+| `binary_sensor.…_refrigerator_room_open`, `_free_room_open`, `_variable_room_open` | Open doors |
+| `binary_sensor.…_open_refrigerator_door_alarm`, `_open_freeze_door_alarm`, `_open_variation_door_alarm` | Door alarms |
+| `sensor.…_refrigerator_door_open_time`, `_freeze_door_open_time`, `_variation_door_open_time` | How long a door has been open |
+| `switch.…_super_cool`, `_super_freeze`, `_eco_mode`, `_holiday_mode` | Modes |
+| `binary_sensor.…_existing_sr_mode`, `_existing_sf_mode`, `_existing_save_mode`, `_existing_holiday_mode` | Modes supported by the refrigerator |
+| `sensor.…_environment_real_temperature`, `_environment_humidity`, `_daily_energy` | Ambient conditions and energy |
 
-Faltando alguma, a carta simplesmente não mostra essa parte.
+If an entity is missing, the card simply hides that information.
 
-## Notas
+## Notes
 
-- No RQ5P470SETE, a integração ConnectLife ainda não tem um mapeamento próprio (código `026-1b0470z0065j`), por isso o controlo da My Fresh Choice vem **escondido** por omissão. A carta usa-o na mesma.
-- `preview.html` é uma pré-visualização com os valores de um RQ5P470SETE real (abra-a através de um servidor local, ex. `python3 -m http.server`).
+- The ConnectLife integration does not yet have a dedicated mapping for the RQ5P470SETE (code `026-1b0470z0065j`), so My Fresh Choice controls are **hidden** by default. The card can still use them.
+- `preview.html` is a preview populated with values from a real RQ5P470SETE. Open it through a local server, e.g. `python3 -m http.server`.
 
-MIT. Sem afiliação com Hisense ou ConnectLife.
+MIT. Not affiliated with Hisense or ConnectLife.
