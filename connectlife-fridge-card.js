@@ -12,7 +12,7 @@
 //   entity: cozinha_frigorifico    the start of your entity IDs (number.<entity>_refrigerator_temperature, ...).
 //                                  Leave it out and the card finds your ConnectLife fridge by itself.
 //   name: Frigorífico              card title
-//   language: pt                   pt or en, whatever Home Assistant is set to (default auto: Home Assistant's language)
+//   language: fr                   fr, pt or en, whatever Home Assistant is set to (default auto: Home Assistant's language)
 //   variable_side: right           which lower door is the variable drawer (My Fresh Choice): right (default) or left
 //   variable_name: My Fresh Choice the variable drawer's name
 //   max_width: 380px
@@ -90,9 +90,18 @@ const I18N = {
     not_found: "Não encontrei um frigorífico ConnectLife. Indique na opção entity o início dos IDs das entidades.",
     set_to: (z, v) => `${z}: definir ${v}`,
   },
+  fr: {
+    Fridge: "Réfrigérateur", Freezer: "Congélateur", "Super cool": "Super réfrigération", "Super freeze": "Super congélation", Eco: "Éco", Holiday: "Vacances",
+    Ambient: "Température ambiante", Humidity: "Humidité", "Energy today": "Énergie aujourd'hui", Set: "Consigne", All_ok: "Tout va bien", Doors_open: "Porte ouverte",
+    cooling: "En refroidissement", warming: "Sous la consigne", steady: "À la bonne température", no_reading: "Aucune donnée",
+    door_open: "Porte ouverte", door_alarm: "Alarme de porte", for_t: t => `· ${t}`,
+    ask_off: m => `Désactiver ${m} ?`, send_err: m => `Impossible d'envoyer : ${m}`,
+    not_found: "Impossible de trouver un réfrigérateur ConnectLife. Renseignez l'option entity avec le préfixe des identifiants d'entité.",
+    set_to: (z, v) => `${z} : réglé sur ${v}`,
+  },
 };
 I18N.en.All_ok = "All good"; I18N.en.Doors_open = "Door open";
-const LANG_ALIASES = { portugues: "pt", "português": "pt", portuguese: "pt", english: "en", ingles: "en", "inglês": "en" };
+const LANG_ALIASES = { portugues: "pt", "português": "pt", portuguese: "pt", english: "en", ingles: "en", "inglês": "en", french: "fr", francais: "fr", "français": "fr" };
 const pickLang = (c, h) => {
   const own = String(c.language || "").toLowerCase().trim(), forced = own && own !== "auto" ? LANG_ALIASES[own] || own : "";
   const l = String(forced || h?.locale?.language || h?.language || "en").toLowerCase().split(/[-_]/)[0];
@@ -428,6 +437,7 @@ class ConnectLifeFridgeCard extends HTMLElement {
 I18N.en.Super = "Super"; I18N.pt.Super = "Super"; I18N.en.Set = "Set";
 Object.assign(I18N.pt, { Real: "Temperatura real", Set: "Temperatura definida", Lower: "Baixar", Raise: "Subir" });
 Object.assign(I18N.en, { Real: "Real temperature", Set: "Set temperature", Lower: "Lower", Raise: "Raise" }); I18N.pt.Cancel = "Cancelar"; I18N.pt.Yes = "Sim";
+Object.assign(I18N.fr, { Real: "Température réelle", Set: "Température réglée", Lower: "Diminuer", Raise: "Augmenter", Super: "Super", Cancel: "Annuler", Yes: "Oui" });
 if (!customElements.get("connectlife-fridge-card")) customElements.define("connectlife-fridge-card", ConnectLifeFridgeCard);
 window.customCards = window.customCards || [];
 if (!window.customCards.some(c => c.type === "connectlife-fridge-card"))
@@ -442,6 +452,9 @@ const EDITOR_TXT = {
   pt: { name: "Título", language: "Língua da carta", entity: "Prefixo das entidades (vazio = encontrar sozinha)", variable_side: "Gaveta variável (My Fresh Choice)",
         variable_name: "Nome da gaveta variável", finish: "Cor do frigorífico", max_width: "Largura máxima (ex. 380px)", auto: "Automática (língua do Home Assistant)",
         right: "Em baixo à direita", left: "Em baixo à esquerda", white: "Vidro branco", inox: "Inox", black: "Preto" },
+  fr: { name: "Titre", language: "Langue de la carte", entity: "Préfixe des entités (laisser vide pour le détecter)", variable_side: "Tiroir variable (My Fresh Choice)",
+        variable_name: "Nom du tiroir variable", finish: "Couleur du réfrigérateur", max_width: "Largeur maximale (ex. 380px)", auto: "Automatique (langue de Home Assistant)",
+        right: "En bas à droite", left: "En bas à gauche", white: "Verre blanc", inox: "Inox", black: "Noir" },
 };
 const DEFAULTS = { language: "auto", variable_side: "right", finish: "white" };
 class ConnectLifeFridgeCardEditor extends HTMLElement {
@@ -451,7 +464,7 @@ class ConnectLifeFridgeCardEditor extends HTMLElement {
     const sel = (name, vals) => ({ name, selector: { select: { mode: "dropdown", options: vals.map(([v, l]) => ({ value: v, label: l })) } } });
     return [
       { name: "name", selector: { text: {} } },
-      sel("language", [["auto", t.auto], ["pt", "Português"], ["en", "English"]]),
+      sel("language", [["auto", t.auto], ["pt", "Português"], ["fr", "Français"], ["en", "English"]]),
       { name: "entity", selector: { text: {} } },
       sel("variable_side", [["right", t.right], ["left", t.left]]),
       { name: "variable_name", selector: { text: {} } },
